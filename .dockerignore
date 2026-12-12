@@ -1,0 +1,15 @@
+.git
+.env*
+**/.env*
+*.json
+**/*.json
+*.csv
+**/*.csv
+__pycache__/
+**/__pycache__/
+tests/
+.venv/
+venv/
+InmoData.html
+README.md
+desplegar.sh

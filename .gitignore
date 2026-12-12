@@ -1,0 +1,13 @@
+.git
+.env*
+**/.env*
+*.json
+**/*.json
+*.csv
+**/*.csv
+__pycache__/
+**/__pycache__/
+.venv/
+venv/
+InmoData.html
+web/
