@@ -11,6 +11,15 @@ from Consultar_Datos import data
 
 
 class PruebasPanel(unittest.TestCase):
+    def test_modulos_javascript(self):
+        with patch("mimetypes.guess_type", return_value=("application/octet-stream", None)):
+            for modulo in ["app", "graphics", "data"]:
+                with self.client.get(f"/web/{modulo}.mjs") as respuesta:
+                    self.assertEqual(respuesta.status_code, 200)
+                    self.assertEqual(respuesta.mimetype, "text/javascript")
+                    self.assertEqual(respuesta.headers["X-Content-Type-Options"], "nosniff")
+            self.assertEqual(self.client.get("/web/faltante.mjs").status_code, 404)
+
     def setUp(self):
         self.entorno = patch.dict(os.environ, PROJECT="proyecto-ejemplo",
                                   DATASET="inmodata", TABLE="apartamentos_consolidados",

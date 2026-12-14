@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#079487">
+<meta name="description" content="Explora los precios publicados, las áreas y la oferta de apartamentos por ciudad en Colombia con InmoData.">
+<title>InmoData · Análisis inmobiliario</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header id="header">
+ <div class="shell top">
+  <a class="brand" href="#resumen"><img src="mark.svg" alt="" width="34" height="35">InmoData</a>
+  <nav aria-label="Secciones">
+   <a href="#resumen" aria-current="location"><i data-icon="nav"></i>Resumen</a>
+   <a href="#correlaciones"><i data-icon="matrix"></i>Correlaciones</a>
+   <a href="#apartamentos"><i data-icon="table"></i>Apartamentos</a>
+  </nav>
+  <div class="actions"><button class="icon-btn" id="theme" aria-label="Activar modo oscuro" title="Activar modo oscuro"><i data-icon="moon" data-size="21"></i></button>
+   <span class="rule"></span><button class="btn primary" id="upload"><i data-icon="upload"></i>Importar CSV</button>
+  </div>
+ </div>
+</header>
+<main class="shell">
+ <div class="intro" id="resumen">
+  <h1>Análisis inmobiliario</h1>
+  <div class="meta">
+   <button class="source" id="dataInfo" title="Consultar origen y cálculos"><i data-icon="calendar" data-size="17"></i><span id="date">Cargando datos…</span><i data-icon="info" data-size="15"></i></button>
+   <button class="btn" id="download" disabled><i data-icon="download" data-size="17"></i>Exportar CSV</button>
+  </div>
+ </div>
+ <div class="filter-wrap">
+  <div class="filterbar" id="filters" aria-label="Filtros" role="group"></div>
+ </div>
+ <div role="status" aria-live="polite" id="announce" class="sr"></div>
+ <div class="notice" id="notice" hidden></div>
+ <section class="metrics" aria-label="Indicadores" id="kpis"></section>
+ <section class="row-charts" aria-label="Gráficos de oferta y precios">
+  <article class="panel" id="scatter">
+   <div class="panel-head">
+    <h2>Área vs. precio <button class="info" data-help="scatter" aria-label="Cómo leer la dispersión"><i data-icon="info" data-size="16"></i></button></h2>
+    <div class="tools">
+     <label class="select">
+      <select id="scale" aria-label="Escala de los ejes"><option value="log">Logarítmica</option><option value="linear">Lineal</option></select>
+      <i data-icon="down" data-size="16"></i>
+     </label>
+     <button class="icon-btn" data-expand="scatter" aria-label="Ampliar gráfico de área y precio" title="Ampliar gráfico"><i data-icon="expand" data-size="19"></i></button>
+    </div>
+   </div>
+   <div class="plot-container">
+    <div class="plot" id="plot"></div>
+    <div class="legend" id="legend"></div>
+   </div>
+  </article>
+  <article class="panel" id="cities">
+   <div class="panel-head">
+    <h2>Distribución por ciudad <button class="info" data-help="cities" aria-label="Cómo leer la distribución por ciudad"><i data-icon="info" data-size="16"></i></button></h2>
+    <div class="tools">
+     <label class="select">
+      <select id="top" aria-label="Ciudades visibles"><option value="5">Top 5</option><option value="8" selected>Top 8</option><option value="10">Top 10</option><option value="all">Todas</option></select>
+      <i data-icon="down" data-size="16"></i>
+     </label>
+     <button class="icon-btn" data-expand="cities" aria-label="Ampliar distribución por ciudad" title="Ampliar gráfico"><i data-icon="expand" data-size="19"></i></button>
+    </div>
+   </div>
+   <div id="bars" class="bars"></div>
+  </article>
+ </section>
+ <section class="panel" id="correlaciones">
+  <div class="panel-head">
+   <h2>Matriz de correlaciones <button class="info" data-help="matrix" aria-label="Cómo leer la matriz"><i data-icon="info" data-size="16"></i></button></h2>
+   <div class="tools"><div class="gradient-key"><span>−1</span><div></div><span>+1</span></div>
+    <button class="icon-btn" data-expand="correlaciones" aria-label="Ampliar matriz de correlaciones" title="Ampliar gráfico"><i data-icon="expand" data-size="19"></i></button>
+   </div>
+  </div>
+  <div id="heat" class="heat"></div>
+ </section>
+ <section class="panel" id="apartamentos">
+  <div class="panel-head">
+   <h2>Apartamentos <span class="badge" id="tableTotal"></span></h2>
+   <label class="search"><i data-icon="search" data-size="17"></i><input type="search" id="query" placeholder="Buscar nombre, dirección o ID" aria-label="Buscar por nombre, dirección, ciudad o ID en la tabla"></label>
+  </div>
+  <div class="table-area"><table aria-label="Apartamentos filtrados"><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+  <div class="pager"><span id="range"></span><div id="pages"></div></div>
+ </section>
+ <footer><button class="source" id="fileInfo"><i data-icon="db" data-size="16"></i><span id="file"></span></button>
+ <span><i data-icon="home" data-size="15"></i>InmoData · COP</span></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+ <div class="modal-head"><h2 id="modalTitle"></h2><button class="icon-btn" id="dismiss" aria-label="Cerrar"><i data-icon="close" data-size="22"></i></button></div>
+ <div id="modalContent"></div>
+</dialog>
+<dialog id="zoom" aria-label="Gráfico ampliado"></dialog>
+<div id="tip" role="tooltip" hidden></div>
+</body>
+</html>

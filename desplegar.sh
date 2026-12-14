@@ -22,7 +22,7 @@ echo "Se habilitarán APIs, dos cuentas de servicio y permisos de lectura y comp
 echo "La compilación, el almacenamiento, las consultas y el servicio pueden generar cargos."
 
 gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com \
-  bigquery.googleapis.com iam.googleapis.com iap.googleapis.com --project="$PROYECTO"
+  aiplatform.googleapis.com bigquery.googleapis.com iam.googleapis.com iap.googleapis.com --project="$PROYECTO"
 
 # Detecta tabla o esquema incorrecto antes de construir la imagen.
 bq --project_id="$PROYECTO" --format=prettyjson show --schema "$PROYECTO:$DATASET.$TABLA" | python3 -c '
@@ -77,6 +77,7 @@ con_reintento gcloud projects add-iam-policy-binding "$PROYECTO" \
   --member="serviceAccount:$BUILD_SA" --role=roles/run.builder --condition=None --quiet --format=none
 con_reintento gcloud projects add-iam-policy-binding "$PROYECTO" \
   --member="serviceAccount:$APP_SA" --role=roles/bigquery.jobUser --condition=None --quiet --format=none
+con_reintento gcloud projects add-iam-policy-binding "$PROYECTO" --member="serviceAccount:$APP_SA" --role=roles/aiplatform.user --condition=None --quiet --format=none
 con_reintento bq --project_id="$PROYECTO" add-iam-policy-binding --table \
   --member="serviceAccount:$APP_SA" --role=roles/bigquery.dataViewer "$PROYECTO:$DATASET.$TABLA"
 

@@ -1,3 +1,5 @@
+El botón Resumen con IA usa Gemini en Vertex AI (global). El despliegue habilita aiplatform.googleapis.com y concede roles/aiplatform.user al lector en el proyecto. Cada consulta nueva puede generar cargos. Solo se envían promedios y conteos, incluso al importar CSV. Mantén el servicio privado.
+
 # InmoData Web · Cloud Run y BigQuery
 
 Esta versión abre el dashboard mediante una dirección HTTPS. El proceso que carga la tabla puede continuar en tu Cloud Run Job. El dashboard se ejecuta en un servicio independiente de Cloud Run. El código de esta carpeta sustituye el generador local de HTML solo para el despliegue web.
@@ -6,7 +8,7 @@ Esta versión abre el dashboard mediante una dirección HTTPS. El proceso que ca
 
 Abre [Google Cloud Shell](https://shell.cloud.google.com/?project=inmodata-513923) con la cuenta que administra el proyecto. El proyecto debe tener facturación activa. Para el primer despliegue necesitas permisos para habilitar APIs, crear cuentas de servicio, usarlas y asignarles los roles indicados, gestionar el acceso a la tabla, compilar desde código fuente y desplegar en Cloud Run. La configuración del acceso desde navegador requiere permisos para administrar IAP.
 
-El archivo `desplegar.sh` usa estos valores. Si cambias alguno, edítalo antes de ejecutarlo.
+La versión incluye la corrección de tipo MIME para los módulos JavaScript y el conector de BigQuery para Cloud Run. Usa la carpeta completa del ZIP. No hay que copiar la carpeta de tu entorno virtual, las credenciales, el archivo .env ni el conector local. El archivo `desplegar.sh` usa estos valores. Si cambias alguno, edítalo antes de ejecutarlo.
 
 | Parámetro | Valor |
 | --- | --- |
@@ -21,8 +23,8 @@ En Cloud Shell, abre el menú de tres puntos, selecciona **Subir** y carga el ZI
 
 ```bash
 cd ~
-unzip InmoData_Web.zip
-cd InmoData_Web
+unzip InmoData_CloudRun.zip
+cd InmoData_CloudRun
 bash desplegar.sh
 ```
 
